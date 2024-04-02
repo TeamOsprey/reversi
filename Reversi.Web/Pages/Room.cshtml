@@ -1,5 +1,8 @@
 ﻿@page
 @model Reversi.WebApp.Pages.RoomModel
+
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
 @using Reversi.WebApp.BlazorComponents
 @{
 }
@@ -7,6 +10,5 @@
 <h1>Room!! UserId=@Model.UserId</h1>
 
 <div class="flex col-md-5">    
-    <RoomComponent UserId="@Model.UserId" />
-    <Chat />
+    <component type="typeof(RoomComponent)" render-mode="Static" param-UserId="@Model.UserId" />
 </div>

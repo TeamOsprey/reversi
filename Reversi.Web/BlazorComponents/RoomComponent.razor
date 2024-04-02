@@ -4,8 +4,6 @@
 @using Microsoft.AspNetCore.Http
 @inject IGameService GameService
 
-<h3>RoomComponent</h3>
-
 <CascadingValue Value="@GameService">
     <div class="flex col-md-5">
         <GridComponent UserId="@UserId" />
