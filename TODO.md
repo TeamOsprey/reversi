@@ -875,3 +875,8 @@ For libraries (with public APIs, which we don't have), in other hand, throwing e
 ## 2024-03-26
 We created a Room razor page and not-yet-working link to it from the Lobby
 - [] Get Room razor page working (and link to it from Lobby component)
+
+## 2024-04-02
+We can now access room component from room razor page by clicking on the create room link in Lobby.
+- [ ] Find a way to let two users access the same Room component. Currenly, it seems a new room component is rendered for each user.
+	- [ ] Maybe the solution is to do not use Razor page and find a way to navigate from lobby component to room component
