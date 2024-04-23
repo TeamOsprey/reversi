@@ -880,3 +880,10 @@ We created a Room razor page and not-yet-working link to it from the Lobby
 We can now access room component from room razor page by clicking on the create room link in Lobby.
 - [ ] Find a way to let two users access the same Room component. Currenly, it seems a new room component is rendered for each user.
 	- [ ] Maybe the solution is to do not use Razor page and find a way to navigate from lobby component to room component
+
+## 2024-04-23
+- Possible ideas next:
+	- [] Learn more about SignalR, e.g., video
+	- [] Revert back to last working version, and try small changes, including some that don't require Navigation
+	     Manager (maybe) and possibly asking GPT-4 for help; maybe use <a/> tag instead of <NavLink/> or no navigation
+	     at all (just show the correct Grid to the user, or hide it if in the "Lobby") 
