@@ -6,7 +6,8 @@
 <div>Welcome to the Lobby, User '@UserId'</div>
 
 @* <NavLink href="/room/@UserId">Go to Room 1</NavLink> *@
-<NavLink href="@(Navigation.ToAbsoluteUri("/room/" + Uri.EscapeDataString(UserId)))">Go to Room 1</NavLink>
+@* <NavLink href="@(Navigation.ToAbsoluteUri("/room/" + Uri.EscapeDataString(UserId)))">Go to Room 1</NavLink> *@
+ <NavLink href='@(Navigation.ToAbsoluteUri("/room"))'>Go to Room 1</NavLink>
 
 <button @onclick="GoToRoom">Go to Room 1</button>
 
