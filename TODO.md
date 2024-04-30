@@ -887,3 +887,9 @@ We can now access room component from room razor page by clicking on the create 
 	- [] Revert back to last working version, and try small changes, including some that don't require Navigation
 	     Manager (maybe) and possibly asking GPT-4 for help; maybe use <a/> tag instead of <NavLink/> or no navigation
 	     at all (just show the correct Grid to the user, or hide it if in the "Lobby") 
+
+## 2024-04-30
+- Working to fix blazor component navigation.
+	- [] Check Routes.Razor as a possible routing fix.
+	- [] Remove hardcoded userId from Room component when testing complete.
+	- [] Return UserId to Room route where it was previously.
