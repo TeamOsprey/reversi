@@ -11,7 +11,7 @@
         var key = "ReversiPlayerCookie";
         if (!Context.Request.Cookies.ContainsKey(key))
         {
-            var userId = DateTime.Now.TimeOfDay.ToString();
+            var userId = CreateUserId();
             Context.Response.Cookies.Append(key, userId, new CookieOptions { Expires = DateTimeOffset.Now.AddDays(1) });
             return userId;
         }
@@ -21,7 +21,11 @@
         }
     }
 
-     
+    string CreateUserId(){
+        var test = DateTime.Now.TimeOfDay.ToString().Replace(':', '_').Replace(' ', '_').Replace('.', '_');
+        return test;
+    }
+
 }
 
 <div class="text-center">
