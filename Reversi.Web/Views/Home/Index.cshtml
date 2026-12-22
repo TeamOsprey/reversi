@@ -1,37 +1,16 @@
 ﻿@using Reversi.WebApp.BlazorComponents;
-@using Reversi.Services
-@using Reversi.Services.Interfaces
-@using Microsoft.AspNetCore.Http
-@inject IGameService GameService
+@using Reversi.WebApp.Controllers
+@model string
 @{
     ViewData["Title"] = "Home Page";
-    var userId = GetUserId();
-    string GetUserId()
-    {
-        var key = "ReversiPlayerCookie";
-        if (!Context.Request.Cookies.ContainsKey(key))
-        {
-            var userId = CreateUserId();
-            Context.Response.Cookies.Append(key, userId, new CookieOptions { Expires = DateTimeOffset.Now.AddDays(1) });
-            return userId;
-        }
-        else
-        {
-            return Context.Request.Cookies[key];
-        }
-    }
-
-    string CreateUserId(){
-        var test = DateTime.Now.TimeOfDay.ToString().Replace(':', '_').Replace(' ', '_').Replace('.', '_');
-        return test;
-    }
-
+    var userId = Model;
+    var roomUrl = Url.RouteUrl(HomeController.RoomRouteName);
 }
 
 <div class="text-center">
     <h1 class="display-4">Reversi Game</h1>
 </div>
 
-<div align="center">@(await Html.RenderComponentAsync<LobbyComponent>(RenderMode.ServerPrerendered, new { userId }))</div>
+<div align="center">@(await Html.RenderComponentAsync<LobbyComponent>(RenderMode.ServerPrerendered, new { userId, roomUrl }))</div>
 @* <div align="center">@(await Html.RenderComponentAsync<GridComponent>(RenderMode.ServerPrerendered, new { userId }))</div> *@
 @* <div align="center">@(await Html.RenderComponentAsync<Chat>(RenderMode.ServerPrerendered))</div> *@

@@ -50,6 +50,26 @@ The current code supports that diagnosis:
 Consequently, a complete home -> room -> two-player game experience should not
 currently be assumed to work.
 
+### Update: home-to-room navigation (December 15, 2026)
+
+The navigation gap above is resolved by the `fix-home-room-navigation` change.
+The notes above describe the December 1 state and are kept for history.
+
+- The lobby shows one **Go to Room** link that opens `/room` in the same tab.
+- `/room` is an MVC endpoint in
+  [HomeController.cs](Reversi.Web/Controllers/HomeController.cs) that hosts the
+  existing room component, board, and chat. It can be opened directly and
+  refreshed.
+- Home and room share one cookie-backed player identity; a direct visitor
+  without a cookie is issued one.
+- Request-level tests in
+  [RoomNavigationTest.cs](Reversi.UnitTests/Web/RoomNavigationTest.cs) cover the
+  link, the route, and cookie handling. Two isolated browser sessions were
+  verified to play and chat in the same game.
+
+Rooms still do not own games, and the lobby UI still does not call the
+lobby-domain operations; steps 2 and 4 of the recommended focus remain open.
+
 ## Important unfinished capabilities
 
 | Area | Current limitation |

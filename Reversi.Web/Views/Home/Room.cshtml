@@ -1,0 +1,8 @@
+@using Reversi.WebApp.BlazorComponents;
+@model string
+@{
+    ViewData["Title"] = "Room";
+    var userId = Model;
+}
+
+<div align="center">@(await Html.RenderComponentAsync<RoomComponent>(RenderMode.Server, new { userId }))</div>
