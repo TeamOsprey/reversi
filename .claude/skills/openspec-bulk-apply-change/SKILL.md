@@ -39,7 +39,7 @@ Use this skill for requests to apply multiple OpenSpec changes in parallel. The 
 
    - Run `git status --short`.
    - Verify `openspec/changes/<change>/` has no uncommitted proposal files.
-   - Verify the proposal change exists on `main` before applying from any branch or worktree.
+   - Verify the proposal change is committed on its feature branch (not `master`) before applying from that branch or a worktree of it.
 
    If any candidate fails the gate, exclude it from execution and report the reason. If fewer than 2 executable candidates remain, stop and report that bulk apply is not appropriate.
 
@@ -130,7 +130,7 @@ Use this skill for requests to apply multiple OpenSpec changes in parallel. The 
 | 2+ active candidates | Bulk apply in isolated worktrees |
 | Explicit list of 2+ changes | Bulk apply only those changes |
 | 1 candidate | Stop and direct the user to `openspec-apply-change` |
-| Proposal not on `main` | Exclude or stop before apply |
+| Proposal not committed on its feature branch | Exclude or stop before apply |
 | Blocked or all-done change | Skip execution and report status |
 | Subagent finishes apply | Require `openspec-verify-change` before reporting ready for review |
 | User asks to merge/archive | Stop and require explicit follow-up approval |
@@ -156,4 +156,4 @@ Use this skill for requests to apply multiple OpenSpec changes in parallel. The 
 - Do not run bulk apply in the main workspace; use isolated worktrees only.
 - Keep `.worktrees/` as the default worktree root unless the user specifies another location.
 - Require verification in every delegated apply flow before reporting a change as ready for review.
-- Preserve OpenSpec git discipline: apply only changes whose proposal state has reached `main`.
+- Preserve OpenSpec git discipline: apply only changes whose proposal is committed on their feature branch; nothing merges into `master` until the feature is complete.
